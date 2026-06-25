@@ -13,6 +13,7 @@ export type Product = {
   description: string
   price: number
   status: 'selling' | 'reserved' | 'sold'
+  image_urls: string[]
   created_at: string
   updated_at: string
 }
@@ -24,7 +25,15 @@ function parseForm(formData: FormData) {
   const priceRaw = (formData.get('price') as string)?.replace(/[^0-9]/g, '')
   const price = priceRaw ? parseInt(priceRaw, 10) : 0
   const status = (formData.get('status') as Product['status']) || 'selling'
-  return { title, description, price, status }
+  // 사진 주소들은 JSON 문자열로 넘어옴
+  let image_urls: string[] = []
+  try {
+    const raw = formData.get('image_urls') as string
+    if (raw) image_urls = JSON.parse(raw)
+  } catch {
+    image_urls = []
+  }
+  return { title, description, price, status, image_urls }
 }
 
 // 1. 새 판매글 만들기 (Create)
@@ -33,7 +42,7 @@ export async function createProduct(formData: FormData) {
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) return { error: '로그인이 필요해요.' }
 
-  const { title, description, price, status } = parseForm(formData)
+  const { title, description, price, status, image_urls } = parseForm(formData)
   if (!title) return { error: '제목을 입력해 주세요.' }
 
   const nickname =
@@ -48,6 +57,7 @@ export async function createProduct(formData: FormData) {
       description,
       price,
       status,
+      image_urls,
     })
     .select('id')
     .single()
@@ -64,12 +74,12 @@ export async function updateProduct(id: string, formData: FormData) {
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) return { error: '로그인이 필요해요.' }
 
-  const { title, description, price, status } = parseForm(formData)
+  const { title, description, price, status, image_urls } = parseForm(formData)
   if (!title) return { error: '제목을 입력해 주세요.' }
 
   const { error } = await supabase
     .from('products')
-    .update({ title, description, price, status, updated_at: new Date().toISOString() })
+    .update({ title, description, price, status, image_urls, updated_at: new Date().toISOString() })
     .eq('id', id)
     .eq('user_id', user.id) // 본인 글만
 
@@ -88,6 +98,14 @@ export async function deleteProduct(formData: FormData) {
 
   const id = formData.get('id') as string
 
+  // 먼저 이 글의 사진 주소를 가져와서 보관함에서도 지움
+  const { data: existing } = await supabase
+    .from('products')
+    .select('image_urls')
+    .eq('id', id)
+    .eq('user_id', user.id)
+    .single<{ image_urls: string[] }>()
+
   const { error } = await supabase
     .from('products')
     .delete()
@@ -95,6 +113,20 @@ export async function deleteProduct(formData: FormData) {
     .eq('user_id', user.id) // 본인 글만
 
   if (error) return { error: '삭제에 실패했어요.' }
+
+  // 사진 파일 정리 (공개 URL에서 보관함 내부 경로만 뽑아냄)
+  if (existing?.image_urls?.length) {
+    const marker = '/product-images/'
+    const paths = existing.image_urls
+      .map((url) => {
+        const i = url.indexOf(marker)
+        return i === -1 ? null : url.slice(i + marker.length)
+      })
+      .filter((p): p is string => !!p)
+    if (paths.length) {
+      await supabase.storage.from('product-images').remove(paths)
+    }
+  }
 
   revalidatePath('/products')
   redirect('/products')

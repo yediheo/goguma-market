@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Image from 'next/image'
 import { createClient } from '@/lib/supabase/server'
 import { logout } from '@/app/actions/auth'
 import { GogumaLogo } from '@/components/GogumaLogo'
@@ -100,8 +101,22 @@ export default async function ProductsPage() {
               <Link
                 key={p.id}
                 href={`/products/${p.id}`}
-                className="bg-white rounded-2xl shadow-sm border border-green-100 p-5 hover:shadow-md hover:border-green-200 transition flex flex-col"
+                className="bg-white rounded-2xl shadow-sm border border-green-100 overflow-hidden hover:shadow-md hover:border-green-200 transition flex flex-col"
               >
+                <div className="relative w-full aspect-square bg-green-50">
+                  {p.image_urls?.length > 0 ? (
+                    <Image
+                      src={p.image_urls[0]}
+                      alt={p.title}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover"
+                    />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center text-5xl">🍠</div>
+                  )}
+                </div>
+                <div className="p-5 flex flex-col flex-1">
                 <div className="flex items-start justify-between gap-2 mb-2">
                   <h2 className="text-lg font-bold text-green-800 line-clamp-1">{p.title}</h2>
                   <span className={`shrink-0 text-xs font-semibold px-2 py-1 rounded-full ${STATUS_STYLE[p.status]}`}>
@@ -114,6 +129,7 @@ export default async function ProductsPage() {
                 <div className="flex items-center justify-between mt-4">
                   <span className="text-lg font-bold text-green-700">{formatPrice(p.price)}</span>
                   <span className="text-xs text-green-500">{p.seller_nickname}</span>
+                </div>
                 </div>
               </Link>
             ))}

@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import { GogumaLogo } from '@/components/GogumaLogo'
@@ -63,6 +64,35 @@ export default async function ProductDetailPage({
 
       <div className="max-w-3xl mx-auto px-4 py-10">
         <div className="bg-white rounded-3xl shadow-sm border border-green-100 p-8">
+          {/* 사진 */}
+          {product.image_urls?.length > 0 ? (
+            <div className="mb-6">
+              <div className="relative w-full aspect-square rounded-2xl overflow-hidden bg-green-50">
+                <Image
+                  src={product.image_urls[0]}
+                  alt={product.title}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 700px"
+                  className="object-cover"
+                  priority
+                />
+              </div>
+              {product.image_urls.length > 1 && (
+                <div className="grid grid-cols-4 gap-2 mt-2">
+                  {product.image_urls.slice(1).map((url) => (
+                    <div key={url} className="relative aspect-square rounded-xl overflow-hidden bg-green-50">
+                      <Image src={url} alt={product.title} fill sizes="160px" className="object-cover" />
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          ) : (
+            <div className="mb-6 w-full aspect-square rounded-2xl bg-green-50 flex items-center justify-center text-7xl">
+              🍠
+            </div>
+          )}
+
           <div className="flex items-start justify-between gap-3 mb-4">
             <h1 className="text-3xl font-bold text-green-800">{product.title}</h1>
             <span className={`shrink-0 text-sm font-semibold px-3 py-1 rounded-full ${STATUS_STYLE[product.status]}`}>
