@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { useState } from 'react'
 import { login } from '@/app/actions/auth'
+import { GogumaLogo } from '@/components/GogumaLogo'
 
 export default function LoginPage() {
   const [error, setError] = useState('')
@@ -23,7 +24,7 @@ export default function LoginPage() {
       <header className="bg-white shadow-sm border-b-2 border-green-100">
         <div className="max-w-5xl mx-auto px-4 py-4">
           <Link href="/" className="flex items-center gap-2 w-fit">
-            <span className="text-3xl">🍠</span>
+            <GogumaLogo size={38} />
             <span className="text-2xl font-bold text-green-600">고구마마켓</span>
           </Link>
         </div>

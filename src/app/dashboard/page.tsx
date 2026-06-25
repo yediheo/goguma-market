@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import { logout } from '@/app/actions/auth'
+import { GogumaLogo } from '@/components/GogumaLogo'
 
 export default async function DashboardPage() {
   const supabase = await createClient()
@@ -16,7 +17,7 @@ export default async function DashboardPage() {
       <header className="bg-white shadow-sm border-b-2 border-green-100">
         <div className="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2">
-            <span className="text-3xl">🍠</span>
+            <GogumaLogo size={38} />
             <span className="text-2xl font-bold text-green-600">고구마마켓</span>
           </Link>
           <div className="flex items-center gap-3">
@@ -33,8 +34,8 @@ export default async function DashboardPage() {
       <div className="max-w-5xl mx-auto px-4 py-12">
         <div className="bg-white rounded-3xl shadow-sm border border-green-100 p-8 mb-8">
           <div className="flex items-center gap-4">
-            <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center text-3xl">
-              🍠
+            <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center">
+              <GogumaLogo size={42} />
             </div>
             <div>
               <h1 className="text-2xl font-bold text-green-800">안녕하세요, {nickname}님! 👋</h1>
