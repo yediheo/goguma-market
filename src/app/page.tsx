@@ -17,6 +17,9 @@ export default async function Home() {
             <span className="text-2xl font-bold text-green-600">고구마마켓</span>
           </Link>
           <nav className="flex items-center gap-3">
+            <Link href="/products" className="text-green-700 hover:text-green-900 font-medium">
+              둘러보기
+            </Link>
             {user ? (
               <>
                 <Link href="/dashboard" className="text-green-700 hover:text-green-900 font-medium">

@@ -48,19 +48,19 @@ export default async function DashboardPage() {
           <div className="bg-white rounded-2xl shadow-sm border border-green-100 p-6">
             <div className="text-3xl mb-3">📦</div>
             <h2 className="text-lg font-bold text-green-800 mb-2">내 판매 물건</h2>
-            <p className="text-green-600 text-sm mb-4">아직 등록한 물건이 없어요</p>
-            <button className="bg-green-500 text-white px-4 py-2 rounded-xl text-sm font-medium hover:bg-green-600 transition">
-              물건 등록하기 (준비중)
-            </button>
+            <p className="text-green-600 text-sm mb-4">팔고 싶은 물건을 등록해 보세요</p>
+            <Link href="/products/new" className="inline-block bg-green-500 text-white px-4 py-2 rounded-xl text-sm font-medium hover:bg-green-600 transition">
+              물건 등록하기
+            </Link>
           </div>
 
           <div className="bg-white rounded-2xl shadow-sm border border-green-100 p-6">
-            <div className="text-3xl mb-3">❤️</div>
-            <h2 className="text-lg font-bold text-green-800 mb-2">관심 목록</h2>
-            <p className="text-green-600 text-sm mb-4">관심 등록한 물건이 없어요</p>
-            <button className="bg-green-100 text-green-700 px-4 py-2 rounded-xl text-sm font-medium hover:bg-green-200 transition">
-              둘러보기 (준비중)
-            </button>
+            <div className="text-3xl mb-3">🛒</div>
+            <h2 className="text-lg font-bold text-green-800 mb-2">동네 둘러보기</h2>
+            <p className="text-green-600 text-sm mb-4">이웃들이 내놓은 물건을 구경해요</p>
+            <Link href="/products" className="inline-block bg-green-100 text-green-700 px-4 py-2 rounded-xl text-sm font-medium hover:bg-green-200 transition">
+              둘러보기
+            </Link>
           </div>
 
           <div className="bg-white rounded-2xl shadow-sm border border-green-100 p-6">
